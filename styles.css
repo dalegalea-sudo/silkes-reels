@@ -209,3 +209,7 @@ a.text-link:hover,.bonus-review:hover,.home-offer-card a:hover{color:#fff4bb;tex
 .review-search input[type="search"]:focus-visible{box-shadow:0 0 16px rgba(105,215,255,.55),inset 0 0 12px rgba(105,215,255,.12)}
 .footer-brand{color:#ddfbff;text-shadow:0 0 10px rgba(105,215,255,.92),0 0 22px rgba(255,112,239,.24)}
 footer,.site-legal-footer{border-top:1px solid rgba(168,248,255,.34);box-shadow:0 -8px 28px rgba(105,215,255,.08)}
+
+#install-app {background:#70efff;color:#09051b;border:0;border-radius:.5rem;padding:.7rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}
+#install-guide[hidden], #install-app[hidden] {display:none}
+@media (display-mode: standalone) {.install-link,#install-guide {display:none}}
