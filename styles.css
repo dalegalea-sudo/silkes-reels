@@ -213,3 +213,18 @@ footer,.site-legal-footer{border-top:1px solid rgba(168,248,255,.34);box-shadow:
 #install-app {background:#70efff;color:#09051b;border:0;border-radius:.5rem;padding:.7rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}
 #install-guide[hidden], #install-app[hidden] {display:none}
 @media (display-mode: standalone) {.install-link,#install-guide {display:none}}
+
+/* Full-width sign on phones, with the original artwork kept in proportion. */
+.site-header .brand-logo {
+  width: min(960px, 100vw);
+  max-width: 100vw;
+}
+@keyframes sr-logo-flash {
+  0%, 44%, 100% { filter: brightness(1) drop-shadow(0 0 10px #31caff99); }
+  14% { filter: brightness(1.28) drop-shadow(0 0 23px #43eaff); }
+  27% { filter: brightness(1.04) drop-shadow(0 0 12px #ad69ff); }
+  35% { filter: brightness(1.22) drop-shadow(0 0 22px #ff4adf); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .brand-logo { animation: sr-logo-flash 2.6s ease-in-out infinite; }
+}
