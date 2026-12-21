@@ -247,3 +247,42 @@ footer,.site-legal-footer{border-top:1px solid rgba(168,248,255,.34);box-shadow:
   }
   main h1, main h2 { animation: sr-heading-glow 8s ease-in-out infinite alternate; }
 }
+
+/* A moving neon rim follows the rounded corners without covering card links. */
+@property --sr-rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes sr-rim-turn { to { --sr-rim-angle: 360deg; } }
+:is(.bonus-card, .home-offer-card, .feature-grid article, .notice-panel) {
+  border-color: #79eaff;
+  box-shadow: 0 0 8px #54dbff99, 0 0 20px #db48ff59, inset 0 0 16px #9365ff42;
+}
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  :is(.bonus-card, .home-offer-card, .feature-grid article, .notice-panel) {
+    border-color: transparent;
+  }
+  :is(.bonus-card, .home-offer-card, .feature-grid article, .notice-panel)::before {
+    inset: 0;
+    height: auto;
+    border-radius: inherit;
+    padding: 3px;
+    pointer-events: none;
+    box-shadow: none;
+    background: conic-gradient(from var(--sr-rim-angle, 0deg), #66faff, #758aff, #ff53ea, #ffe784, #ff53ea, #a375ff, #66faff);
+    -webkit-mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+    mask-composite: exclude;
+    animation: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.bonus-card, .home-offer-card, .feature-grid article, .notice-panel)::before {
+      animation: sr-rim-turn 16s linear infinite;
+    }
+    :is(.bonus-card, .home-offer-card, .feature-grid article, .notice-panel):nth-child(even)::before {
+      animation-delay: -6s;
+    }
+  }
+}
