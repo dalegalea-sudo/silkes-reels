@@ -97,13 +97,13 @@ footer,.site-legal-footer{background:linear-gradient(180deg,#0a0d24,#050713);bor
 .button::after{content:"";position:absolute;top:0;bottom:0;left:-110%;width:55%;background:linear-gradient(90deg,transparent,#ffffff66,transparent);transform:skewX(-23deg);pointer-events:none}
 .button:hover::after,.button:focus-visible::after{left:150%;transition:left .6s ease}
 @media(prefers-reduced-motion:no-preference){
-  .site-header::before{animation:sr-header-beam 12s ease-in-out infinite}
-  .site-header::after{animation:sr-light-track 9s linear infinite}
+  .site-header::before{animation:sr-header-beam 28s ease-in-out infinite}
+  .site-header::after{animation:sr-light-track 24s linear infinite}
   .site-header .brand-logo{animation:sr-sign-glow 6.5s ease-in-out infinite}
-  .footer-brand{animation:sr-footer-light 8s ease-in-out infinite}
+  .footer-brand{animation:sr-footer-light 18s ease-in-out infinite}
 }
 @keyframes sr-header-beam{0%,18%{background-position:100% 0}55%,75%{background-position:0% 0}100%{background-position:100% 0}}
-@keyframes sr-light-track{0%{background-position:0% 0}100%{background-position:250% 0}}
+@keyframes sr-light-track{from{background-position:0% 0}to{background-position:-200% 0}}
 /* Soft neon sign shimmer: no rapid on/off flashes */
 @keyframes sr-sign-glow{
 0%,24%,100%{opacity:1;filter:drop-shadow(0 0 13px #6fdfff99) drop-shadow(0 0 26px #ff68ef77)}
@@ -161,7 +161,7 @@ footer,.site-legal-footer{border-top:2px solid #83e8ff88;box-shadow:0 -8px 28px 
 .review-clear:hover,.review-clear:focus-visible{background:#2d3c68;border-color:#9befff}
 .review-search-count,.review-search-empty{margin:14px 0 0;color:#d7e6fa}
 .notice-panel[hidden],.review-search-empty[hidden]{display:none!important}
-@media (prefers-reduced-motion:no-preference){.site-header .brand-logo{animation:sr-maximum-sign 5.4s ease-in-out infinite}.site-header::after{animation:sr-light-track 7s linear infinite}.review-search{animation:sr-search-halo 7s ease-in-out infinite}}
+@media (prefers-reduced-motion:no-preference){.site-header .brand-logo{animation:sr-maximum-sign 5.4s ease-in-out infinite}.site-header::after{animation:sr-light-track 24s linear infinite}.review-search{animation:sr-search-halo 16s ease-in-out infinite}}
 @keyframes sr-maximum-sign{0%,100%{opacity:1;filter:drop-shadow(0 0 15px #78dfffbb) drop-shadow(0 0 29px #fc6cff99)}45%{opacity:.96;filter:drop-shadow(0 0 21px #9dfbffff) drop-shadow(0 0 42px #ff7ae9cc)}75%{opacity:1;filter:drop-shadow(0 0 13px #6ccaffaa) drop-shadow(0 0 25px #ee65fc77)}}
 @keyframes sr-search-halo{0%,100%{box-shadow:0 0 15px #5cdbff99,0 0 30px #ef5eff44}50%{box-shadow:0 0 25px #5cdbffcc,0 0 48px #ef5eff77}}
 @media(max-width:600px){.review-search{padding:19px}.review-search-row>.button{flex:1 1 54%}.review-clear{flex:1 1 30%}}
@@ -227,4 +227,23 @@ footer,.site-legal-footer{border-top:1px solid rgba(168,248,255,.34);box-shadow:
 }
 @media (prefers-reduced-motion: no-preference) {
   .site-header .brand-logo { animation: sr-logo-flash 2.6s ease-in-out infinite; }
+}
+
+/* Two equal gradient tiles keep the travelling light seamless. */
+@keyframes sr-heading-glow {
+  from { text-shadow: -3px 0 12px #65dcffab, 3px 0 26px #9c62ff70; }
+  to { text-shadow: 3px 0 12px #ff73e999, -3px 0 26px #68dfff70; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::after, .notice-panel::before, .bonus-card::before,
+  .home-offer-card::before, .feature-grid article::before, .review-search::before {
+    background-image: linear-gradient(90deg, var(--sr-blue), var(--sr-purple), var(--sr-pink), var(--sr-gold), var(--sr-cyan), var(--sr-blue));
+    background-size: 200% 100%;
+    animation: sr-light-track 16s linear infinite;
+  }
+  .site-header::after { animation-duration: 24s; }
+  .bonus-card:nth-child(even)::before, .feature-grid article:nth-child(even)::before {
+    animation-delay: -6s;
+  }
+  main h1, main h2 { animation: sr-heading-glow 8s ease-in-out infinite alternate; }
 }
